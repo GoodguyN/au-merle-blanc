@@ -1,0 +1,138 @@
+/* ============================================================
+   VARIABLES.CSS — Design Tokens for Au Merle Blanc
+   All colors, fonts, spacing, and reusable design values.
+   Edit this file to rebrand the entire website.
+    ============================================================ */
+
+/* == TABLE OF CONTENTS =====================================
+   1. Brand Colors
+   2. Text Colors
+   3. UI Colors
+   4. Typography
+   5. Font Sizes
+   6. Font Weights
+   7. Spacing Scale
+   8. Section Spacing
+   9. Container Widths
+  10. Border Radius
+  11. Shadows
+  12. Transitions
+  13. Z-Index Scale
+   ============================================================ */
+
+:root {
+  /* ── Brand Colors ── */
+  --color-primary:       #0c0b09;    /* Ultra-deep black — luxury foundation */
+  --color-secondary:     #1a1815;    /* Warm charcoal — secondary surfaces */
+  --color-accent:        #c9a96e;    /* Warm gold — luxury accent */
+  --color-accent-light:  #dfc595;    /* Light gold — hovers, highlights */
+  --color-accent-dark:   #a8873f;    /* Deep gold — active states */
+  --color-accent-muted:  rgba(201,169,110,0.08); /* Whisper gold — subtle bg */
+  --color-cream:         #faf8f5;    /* Warm off-white — page bg */
+  --color-white:         #ffffff;
+  --color-black:         #000000;
+
+  /* ── Text Colors ── */
+  --color-text:          #2d2926;    /* Rich warm brown — body text */
+  --color-text-light:    #8a837c;    /* Warm gray — secondary text */
+  --color-text-dark:     #1a1815;    /* Headings on light bg */
+  --color-text-on-dark:  #f0ede8;    /* Text on dark backgrounds */
+  --color-text-on-dark-muted: #9a9490; /* Muted text on dark bg */
+
+  /* ── UI Colors ── */
+  --color-border:        #e8e3dc;    /* Warm subtle borders */
+  --color-border-light:  #f0ede8;    /* Very light dividers */
+  --color-overlay:       rgba(12, 11, 9, 0.60);  /* Rich dark overlay */
+  --color-overlay-light: rgba(12, 11, 9, 0.35);  /* Lighter overlay */
+  --color-glass:         rgba(255, 255, 255, 0.06);  /* Glassmorphism */
+  --color-glass-border:  rgba(255, 255, 255, 0.10);  /* Glass border */
+  --color-glass-dark:    rgba(0, 0, 0, 0.30);  /* Dark glass */
+  --color-success:       #4a7c59;    /* Form success */
+  --color-error:         #c45454;    /* Form errors */
+
+  /* ── Typography ── */
+  --font-heading:   'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --font-body:      'Lato', 'Helvetica Neue', 'Arial', sans-serif;
+  --font-accent:    'Cormorant Garamond', 'Georgia', serif;
+
+  /* ── Font Sizes (fluid scale) ── */
+  --text-xs:    clamp(0.7rem, 0.65rem + 0.25vw, 0.8rem);
+  --text-sm:    clamp(0.8rem, 0.75rem + 0.25vw, 0.9rem);
+  --text-base:  clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  --text-lg:    clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+  --text-xl:    clamp(1.25rem, 1.1rem + 0.75vw, 1.6rem);
+  --text-2xl:   clamp(1.5rem, 1.2rem + 1.5vw, 2.2rem);
+  --text-3xl:   clamp(2rem, 1.5rem + 2.5vw, 3.2rem);
+  --text-4xl:   clamp(2.5rem, 1.8rem + 3.5vw, 4.8rem);
+  --text-hero:  clamp(3.5rem, 2rem + 6vw, 8rem);
+
+  /* ── Font Weights ── */
+  --weight-light:     300;
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-bold:      700;
+
+  /* ── Spacing Scale ── */
+  --space-2xs:  0.25rem;    /* 4px */
+  --space-xs:   0.5rem;     /* 8px */
+  --space-sm:   0.75rem;    /* 12px */
+  --space-md:   1rem;       /* 16px */
+  --space-lg:   1.5rem;     /* 24px */
+  --space-xl:   2rem;       /* 32px */
+  --space-2xl:  3rem;       /* 48px */
+  --space-3xl:  5rem;       /* 80px — increased for luxury spacing */
+  --space-4xl:  7rem;       /* 112px */
+  --space-5xl:  10rem;      /* 160px — dramatic section breaks */
+
+  /* ── Section Spacing ── */
+  --section-padding:  clamp(5rem, 4rem + 6vw, 10rem) 0;
+  --section-padding-sm: clamp(3rem, 2rem + 4vw, 6rem) 0;
+
+  /* ── Container Widths ── */
+  --container-sm:   640px;
+  --container-md:   768px;
+  --container-lg:   1024px;
+  --container-xl:   1200px;
+  --container-2xl:  1400px;
+  --container-full: 90%;
+
+  /* ── Border Radius ── */
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 50%;
+
+  /* ── Shadows (luxury depth) ── */
+  --shadow-xs:   0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md:   0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg:   0 12px 40px rgba(0,0,0,0.10);
+  --shadow-xl:   0 20px 60px rgba(0,0,0,0.14);
+  --shadow-gold: 0 4px 30px rgba(201,169,110,0.22);
+  --shadow-inner: inset 0 2px 4px rgba(0,0,0,0.06);
+
+  /* ── Transitions (premium easing) ── */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:   cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-expo:     cubic-bezier(0.87, 0, 0.13, 1);
+  --transition-fast:   0.2s var(--ease-in-out);
+  --transition-base:   0.4s var(--ease-out);
+  --transition-slow:   0.7s var(--ease-out);
+  --transition-slower: 1s var(--ease-out);
+  --transition-dramatic: 1.2s var(--ease-expo);
+
+  /* ── Z-Index Scale ── */
+  --z-below:     -1;
+  --z-base:      1;
+  --z-above:     10;
+  --z-sticky:    100;
+  --z-dropdown:  200;
+  --z-overlay:   500;
+  --z-modal:     1000;
+  --z-toast:     1500;
+  --z-cursor:    9999;
+  --z-max:       99999;
+}

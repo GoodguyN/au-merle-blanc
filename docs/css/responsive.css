@@ -1,0 +1,289 @@
+/* ============================================================
+   RESPONSIVE.CSS — All Media Queries (Consolidated)
+   Mobile-first breakpoint system.
+   Breakpoints: 480, 768, 1024, 1200
+   ============================================================ */
+
+/* ============================================================
+   TABLE OF CONTENTS
+   ─────────────────
+   Small Phones (<480) .................... line 19
+   Large Phones/Small Tablets (480-767) ... line 124
+   Tablets (768-1023) ..................... line 171
+   Desktop (1024-1199) .................... line 195
+   Large Desktop (1200+) .................. line 206
+   Reduced Motion ......................... line 213
+   Print Styles ........................... line 238
+   ============================================================ */
+
+/* ── Small phones (< 480px) ── */
+@media (max-width: 479px) {
+  .container {
+    padding: 0 var(--space-md);
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .hero-accent-text {
+    font-size: var(--text-base);
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xs);
+  }
+
+  .masonry-item.span-2 {
+    grid-column: span 1;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .split-reverse {
+    direction: ltr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .page-hero {
+    min-height: 40vh;
+  }
+
+  .page-hero-title {
+    font-size: var(--text-2xl);
+  }
+
+  .section {
+    padding: var(--space-3xl) 0;
+  }
+
+  .tabs {
+    gap: var(--space-2xs);
+  }
+
+  .tab {
+    padding: var(--space-2xs) var(--space-sm);
+    font-size: var(--text-xs);
+  }
+
+  .menu-item {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .map-section {
+    grid-template-columns: 1fr;
+  }
+
+  .map-info {
+    padding: var(--space-xl);
+  }
+
+  .info-card {
+    padding: var(--space-lg);
+  }
+
+  .lightbox-nav {
+    font-size: 1.5rem;
+    padding: var(--space-sm);
+  }
+
+  .lightbox-prev { left: var(--space-sm); }
+  .lightbox-next { right: var(--space-sm); }
+}
+
+/* ── Large phones / Small tablets (480px - 767px) ── */
+@media (min-width: 480px) and (max-width: 767px) {
+  .hero-title {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .masonry-item.span-2 {
+    grid-column: span 2;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .split-reverse {
+    direction: ltr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+  }
+
+  .page-hero {
+    min-height: 45vh;
+  }
+
+  .map-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Tablets (768px - 1023px) ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .masonry-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+  }
+
+  .page-hero {
+    min-height: 45vh;
+  }
+}
+
+/* ── Desktop (1024px - 1199px) ── */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .container {
+    padding: 0 var(--space-xl);
+  }
+
+  .masonry-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ── Large desktop (1200px+) ── */
+@media (min-width: 1200px) {
+  .container {
+    padding: 0 var(--space-2xl);
+  }
+}
+
+/* ── Reduced Motion (Premium) ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .reveal-fade,
+  .reveal-clip,
+  .reveal-blur,
+  .reveal-rotate {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+
+  .hero-slide {
+    transition: none;
+  }
+
+  .hero-bars::before,
+  .hero-bars::after {
+    animation: none;
+    height: 0;
+  }
+
+  .ken-burns {
+    animation: none;
+  }
+
+  .parallax {
+    transform: none !important;
+  }
+
+  .hero-accent-text,
+  .hero-buttons {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ── Print Styles ── */
+@media print {
+  .site-header,
+  .site-footer,
+  .announcement-bar,
+  .back-to-top,
+  .scroll-progress,
+  .loading-screen {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12pt;
+    color: #000;
+    background: #fff;
+  }
+
+  .section {
+    padding: 1rem 0;
+    break-inside: avoid;
+  }
+}
+
+/* ── Dark mode support (future) ── */
+@media (prefers-color-scheme: dark) {
+  /* Reserved for future dark mode toggle */
+}

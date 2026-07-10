@@ -1,0 +1,156 @@
+{
+  "legend": [
+    { "id": "open", "label": "Ouvert", "color": "#4a7c59" },
+    { "id": "closed", "label": "Fermé", "color": "#c45454" },
+    { "id": "event", "label": "Événement / Soirée", "color": "#c9a96e" },
+    { "id": "holiday", "label": "Jour férié", "color": "#5b7fa5" },
+    { "id": "private", "label": "Événement privé", "color": "#8b6aad" },
+    { "id": "special", "label": "Horaires spéciaux", "color": "#c4883a" }
+  ],
+  "recurring": {
+    "monday":    { "open": true,  "lunch": "12:00 – 13:30", "dinner": null },
+    "tuesday":   { "open": true,  "lunch": "12:00 – 13:30", "dinner": null },
+    "wednesday": { "open": true,  "lunch": "12:00 – 13:30", "dinner": null },
+    "thursday":  { "open": true,  "lunch": "12:00 – 13:30", "dinner": null },
+    "friday":    { "open": true,  "lunch": "12:00 – 13:30", "dinner": "19:00 – 20:30" },
+    "saturday":  { "open": true,  "lunch": "12:00 – 13:30", "dinner": "19:00 – 20:30" },
+    "sunday":    { "open": false, "lunch": null, "dinner": null }
+  },
+  "events": [
+    {
+      "id": 1,
+      "title": "Fermeture exceptionnelle",
+      "type": "closed",
+      "startDate": "2026-07-14",
+      "endDate": "2026-07-15",
+      "description": "Fermeture pour le 14 juillet et congé. Réouverture le 16 juillet à midi."
+    },
+    {
+      "id": 2,
+      "title": "Soirée Jazz Live",
+      "type": "event",
+      "startDate": "2026-07-25",
+      "endDate": "2026-07-25",
+      "time": "19:30",
+      "description": "Duo de jazz en live. Menu 5 services à 65€. Réservation obligatoire, 30 places."
+    },
+    {
+      "id": 3,
+      "title": "Marché de Nancy — Stand gastronomique",
+      "type": "event",
+      "startDate": "2026-07-18",
+      "endDate": "2026-07-18",
+      "time": "10:00",
+      "description": "Le Merle Blanc sera présent au marché avec des tapas et dégustations."
+    },
+    {
+      "id": 4,
+      "title": "Fête Nationale",
+      "type": "holiday",
+      "startDate": "2026-07-14",
+      "endDate": "2026-07-14",
+      "description": "Fête nationale du 14 juillet. Le restaurant est fermé."
+    },
+    {
+      "id": 5,
+      "title": "Fermeture annuelle",
+      "type": "closed",
+      "startDate": "2026-08-01",
+      "endDate": "2026-08-15",
+      "description": "Congés d'été. Réouverture le lundi 17 août à midi. Bonnes vacances !"
+    },
+    {
+      "id": 6,
+      "title": "Mariage Dupont-Martin",
+      "type": "private",
+      "startDate": "2026-07-11",
+      "endDate": "2026-07-11",
+      "description": "Réception privée — 40 couverts. Salle privée réservée du soir."
+    },
+    {
+      "id": 7,
+      "title": "Séminaire entreprise TechCorp",
+      "type": "private",
+      "startDate": "2026-07-17",
+      "endDate": "2026-07-17",
+      "description": "Déjeuner d'affaires — 25 couverts. Menu sur mesure."
+    },
+    {
+      "id": 8,
+      "title": "Soirée dégustation — Vins de Bourgogne",
+      "type": "event",
+      "startDate": "2026-08-08",
+      "endDate": "2026-08-08",
+      "time": "19:30",
+      "description": "Découvrez 6 vins de Bourgogne accompagnés d'un menu 6 services. 85€/personne."
+    },
+    {
+      "id": 9,
+      "title": "Assomption",
+      "type": "holiday",
+      "startDate": "2026-08-15",
+      "endDate": "2026-08-15",
+      "description": "Fête de l'Assomption. Le restaurant est fermé."
+    },
+    {
+      "id": 10,
+      "title": "Réouverture après congés",
+      "type": "special",
+      "startDate": "2026-08-17",
+      "endDate": "2026-08-17",
+      "time": "12:00",
+      "description": "Réouverture ! Service du midi uniquement. Bienvenue de retour."
+    },
+    {
+      "id": 11,
+      "title": "Soirée truffe noire",
+      "type": "event",
+      "startDate": "2026-09-12",
+      "endDate": "2026-09-12",
+      "time": "19:30",
+      "description": "Menu dégustation à la truffe noire du Périgord. 95€/personne. Réservation requise."
+    },
+    {
+      "id": 12,
+      "title": "Toussaint",
+      "type": "holiday",
+      "startDate": "2026-11-01",
+      "endDate": "2026-11-01",
+      "description": "Fête de la Toussaint. Le restaurant est fermé."
+    },
+    {
+      "id": 13,
+      "title": "Noël",
+      "type": "holiday",
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
+      "description": "Le restaurant est fermé pour Noël."
+    },
+    {
+      "id": 14,
+      "title": "Réveillon de Saint-Sylvestre",
+      "type": "event",
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "time": "20:00",
+      "description": "Menu réveillon 7 services avec champagne. 120€/personne. Réservation obligatoire."
+    },
+    {
+      "id": 15,
+      "title": "Anniversaire du restaurant — 31 ans",
+      "type": "event",
+      "startDate": "2026-10-15",
+      "endDate": "2026-10-15",
+      "description": "Célébration des 31 ans du Merle Blanc ! Menu spécial et champagne offert."
+    },
+    {
+      "id": 16,
+      "title": "Salon des vins de Lorraine",
+      "type": "event",
+      "startDate": "2026-10-24",
+      "endDate": "2026-10-26",
+      "time": "10:00",
+      "description": "Le Merle Blanc participera au salon. Stand B12 — dégustations et ventes."
+    }
+  ]
+}

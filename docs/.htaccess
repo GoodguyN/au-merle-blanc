@@ -1,0 +1,138 @@
+# ============================================================
+# .htaccess — Hostinger Apache Configuration
+# Performance, caching, security, and URL rewriting.
+# ============================================================
+
+# ── Enable Rewrite Engine ──
+RewriteEngine On
+
+# ── Force HTTPS ──
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ── Force www ──
+RewriteCond %{HTTP_HOST} ^www\.aumerleblanc\.fr [NC]
+RewriteRule ^(.*)$ https://www.aumerleblanc.fr/$1 [L,R=301]
+
+# ── Gzip Compression ──
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE image/x-icon
+  AddOutputFilterByType DEFLATE application/ld+json
+</IfModule>
+
+# ── Browser Caching ──
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Images — 1 year (immutable)
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+
+  # Fonts — 1 year
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/font-woff "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+
+  # CSS & JS — 1 month
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+
+  # HTML — 1 hour
+  ExpiresByType text/html "access plus 1 hour"
+
+  # JSON — 1 hour
+  ExpiresByType application/json "access plus 1 hour"
+
+  # Manifest + browserconfig — 1 week
+  ExpiresByType application/manifest+json "access plus 1 week"
+  ExpiresByType application/xml "access plus 1 week"
+</IfModule>
+
+# ── Cache Control Headers ──
+<IfModule mod_headers.c>
+  # Static assets — aggressive caching
+  <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico|avif|woff|woff2|ttf|eot)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # CSS/JS — 1 month
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  # JSON data — 1 hour
+  <FilesMatch "\.json$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+
+  # Fonts — CORS
+  <FilesMatch "\.(woff|woff2)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+
+  # Security headers
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header set Cross-Origin-Opener-Policy "same-origin"
+  Header set Cross-Origin-Resource-Policy "same-origin"
+</IfModule>
+
+# ── Custom Error Pages ──
+ErrorDocument 404 /index.html
+
+# ── Block directory listing ──
+Options -Indexes
+
+# ── Block access to hidden files (except .well-known) ──
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order Allow,Deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Allow .well-known for Let's Encrypt / verification
+<DirectoryMatch "^\.well-known">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+</DirectoryMatch>
+
+# ── Block access to sensitive files ──
+<FilesMatch "\.(env|log|bak|sql|ini|dist|DS_Store)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order Allow,Deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Allow specific files
+<FilesMatch "(robots\.txt|sitemap\.xml|manifest\.json|browserconfig\.xml|\.htaccess)$">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+</FilesMatch>

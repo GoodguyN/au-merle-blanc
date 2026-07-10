@@ -1,0 +1,519 @@
+/* ============================================================
+   ANIMATIONS.CSS — Scroll Reveals, Transitions, Keyframes
+   All animation definitions for the website.
+   ============================================================ */
+
+/* ============================================================
+   TABLE OF CONTENTS
+   ─────────────────
+   Scroll Reveal States ................... line 27
+   Stagger Delays .......................... line 86
+   Cinematic Reveal ....................... line 97
+   Floating Animation ..................... line 139
+   Pulse Glow ............................. line 157
+   Text Shimmer ........................... line 167
+   Gold Line Draw ......................... line 189
+   Counter Animation ...................... line 201
+   Image Hover Zoom ....................... line 220
+   Button Shine ........................... line 235
+   Underline Hover ......................... line 261
+   Marquee ................................ line 282
+   Parallax ............................... line 304
+   Spin .................................. line 332
+   Keyframe Animations .................... line 342
+   Decorative Patterns .................... line 408
+   Grain Overlay .......................... line 419
+   ============================================================ */
+
+/* ── Scroll Reveal Base States ── */
+/* Elements start hidden, revealed by IntersectionObserver in JS */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slide from left */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+}
+
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Slide from right */
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+}
+
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Scale reveal */
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+}
+
+.reveal-scale.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Fade in only */
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+
+.reveal-fade.revealed {
+  opacity: 1;
+}
+
+/* Clip reveal — dramatic curtain effect */
+.reveal-clip {
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  transition: opacity 0.8s var(--ease-out), clip-path 1s var(--ease-out);
+}
+
+.reveal-clip.revealed {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+/* Rotate reveal */
+.reveal-rotate {
+  opacity: 0;
+  transform: rotate(-3deg) scale(0.96);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+}
+
+.reveal-rotate.revealed {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+/* Blur-in reveal — cinematic focus pull */
+.reveal-blur {
+  opacity: 0;
+  filter: blur(12px);
+  transition: opacity 1.2s var(--ease-out), filter 1.2s var(--ease-out);
+}
+
+.reveal-blur.revealed {
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* ── Stagger Delay Support ── */
+[data-delay="1"] { transition-delay: 0.1s; }
+[data-delay="2"] { transition-delay: 0.2s; }
+[data-delay="3"] { transition-delay: 0.3s; }
+[data-delay="4"] { transition-delay: 0.4s; }
+[data-delay="5"] { transition-delay: 0.5s; }
+[data-delay="6"] { transition-delay: 0.6s; }
+[data-delay="7"] { transition-delay: 0.7s; }
+[data-delay="8"] { transition-delay: 0.8s; }
+
+/* ── Cinematic Hero Reveal Sequence ── */
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.hero-reveal.revealed {
+  animation: heroRevealIn 1.2s var(--ease-out) forwards;
+}
+
+.hero-reveal.revealed:nth-child(1) { animation-delay: 0.2s; }
+.hero-reveal.revealed:nth-child(2) { animation-delay: 0.45s; }
+.hero-reveal.revealed:nth-child(3) { animation-delay: 0.7s; }
+.hero-reveal.revealed:nth-child(4) { animation-delay: 0.95s; }
+
+@keyframes heroRevealIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Cinematic letterbox bars — horizontal wipes on hero */
+.hero-bars {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero-bars::before,
+.hero-bars::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: var(--color-primary);
+  animation: letterboxWipe 1.4s var(--ease-expo) forwards;
+}
+
+.hero-bars::before { top: 0; }
+.hero-bars::after  { bottom: 0; }
+
+@keyframes letterboxWipe {
+  0%   { height: 55%; }
+  100% { height: 0%; }
+}
+
+/* Ken Burns slow zoom on hero images */
+.ken-burns {
+  animation: kenBurns 25s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+/* ── Floating Animation ── */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+
+.float-fast {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* ── Pulse Glow ── */
+.pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.3); }
+  50%      { box-shadow: 0 0 24px 10px rgba(201, 169, 110, 0.12); }
+}
+
+/* ── Text Shimmer (gold gradient text animation) ── */
+.text-shimmer {
+  background: linear-gradient(
+    120deg,
+    var(--color-accent) 0%,
+    var(--color-accent-light) 25%,
+    var(--color-white) 50%,
+    var(--color-accent-light) 75%,
+    var(--color-accent) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShimmer 5s linear infinite;
+}
+
+@keyframes textShimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Gold Line Draw (premium underline) ── */
+.line-draw {
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+  transition: width 1.2s var(--ease-out);
+  border-radius: 1px;
+}
+
+.line-draw.revealed {
+  width: 60px;
+}
+
+/* ── Counter Animation ── */
+.counter-number {
+  font-family: var(--font-heading);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.counter-label {
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-on-dark-muted);
+  margin-top: var(--space-xs);
+}
+
+/* ── Image Hover Zoom (premium) ── */
+.img-zoom {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.img-zoom::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.15) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.img-zoom:hover::after {
+  opacity: 1;
+}
+
+.img-zoom img {
+  transition: transform 1.2s var(--ease-out);
+}
+
+.img-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* ── Button Shine Effect ── */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.6s var(--ease-out);
+}
+
+.btn-shine:hover::before {
+  left: 100%;
+}
+
+/* ── Underline Hover Effect ── */
+.hover-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+  transition: width var(--transition-base);
+}
+
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+/* ── Marquee / Infinite Scroll ── */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee::before,
+.marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--color-cream), transparent);
+}
+
+.marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--color-cream), transparent);
+}
+
+.marquee-content {
+  display: inline-flex;
+  animation: marquee 35s linear infinite;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Parallax (premium smooth) ── */
+.parallax {
+  transition: transform 0.15s linear;
+}
+
+.parallax-slow {
+  transition: transform 0.15s linear;
+}
+
+/* ── Parallax Tilt on Images ── */
+.tilt-hover {
+  transition: transform var(--transition-base);
+}
+
+/* ── Spin Animation (for loading icons) ── */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ── Fade In Up (keyframe version for initial loads) ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.9s var(--ease-out) forwards;
+}
+
+/* ── Fade In (simple) ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.7s ease forwards;
+}
+
+/* ── Scale In ── */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s var(--ease-out) forwards;
+}
+
+/* ── Slide In From Left ── */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Slide In From Right ── */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Reveal From Bottom (clip) ── */
+@keyframes clipReveal {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.animate-clip-reveal {
+  animation: clipReveal 1.2s var(--ease-out) forwards;
+}
+
+/* ── Decorative Dot Pattern ── */
+.dot-pattern {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background-image: radial-gradient(circle, var(--color-accent) 1px, transparent 1px);
+  background-size: 12px 12px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* ── Grain/Noise Overlay (subtle texture) ── */
+.grain-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  background-image: url("../assets/images/noise-texture.png");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 1;
+}

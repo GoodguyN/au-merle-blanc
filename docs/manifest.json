@@ -1,0 +1,32 @@
+{
+  "name": "Au Merle Blanc — Restaurant Cuisine Française Nancy",
+  "short_name": "Au Merle Blanc",
+  "description": "Restaurant de cuisine française contemporaine à Nancy. Un lieu calme et chaleureux, depuis 1995.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
+  "lang": "fr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "assets/images/logo/merle-blanc-logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "assets/images/favicon-32x32.png",
+      "type": "image/png",
+      "sizes": "32x32"
+    },
+    {
+      "src": "assets/images/apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180"
+    }
+  ],
+  "categories": ["food", "restaurant"],
+  "i18n": {
+    "default_locale": "fr"
+  }
+}

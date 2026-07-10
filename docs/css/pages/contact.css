@@ -1,0 +1,151 @@
+/* ============================================================
+    CONTACT.CSS — Contact Page Styles
+    ============================================================ */
+
+/* == TABLE OF CONTENTS =====================================
+   1. Contact Info Cards
+   2. Contact Form Section
+   3. Hours Display
+   4. Contact Two-Column Layout
+   5. Map Section
+   6. Address Block
+   7. Phone CTA
+   ============================================================ */
+
+/* ── Contact Info Cards ── */
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  margin-bottom: var(--space-3xl);
+}
+
+/* ── Contact Form Section ── */
+.contact-form-section {
+  background: var(--color-white);
+}
+
+.contact-form-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Hours Display ── */
+.hours-display {
+  background: var(--color-cream);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.hours-display-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+/* ── Contact Two-Column Layout ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: start;
+}
+
+.contact-form-side {
+  background: var(--color-white);
+  padding: var(--space-2xl);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+}
+
+.contact-info-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* ── Map Section ── */
+.map-container {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  margin-top: var(--space-3xl);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 450px;
+  border: none;
+  display: block;
+}
+
+/* ── Address Block ── */
+.address-block {
+  padding: var(--space-lg);
+  background: var(--color-cream);
+  border-radius: var(--radius-md);
+}
+
+.address-block h4 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-sm);
+}
+
+.address-block p {
+  color: var(--color-text-light);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+.address-block a {
+  color: var(--color-accent);
+}
+
+.address-block a:hover {
+  text-decoration: underline;
+}
+
+/* ── Phone CTA ── */
+.phone-cta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  border-radius: var(--radius-md);
+  color: var(--color-white);
+  transition: all var(--transition-base);
+}
+
+.phone-cta:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.phone-cta-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  border-radius: var(--radius-full);
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.phone-cta-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-on-dark-muted);
+}
+
+.phone-cta-number {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-white);
+  font-weight: var(--weight-bold);
+}

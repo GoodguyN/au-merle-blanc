@@ -1,0 +1,18 @@
+# ============================================================
+# robots.txt — Au Merle Blanc
+# https://www.aumerleblanc.fr/robots.txt
+# ============================================================
+
+User-agent: *
+Allow: /
+
+# Block admin/PHP files
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*.php$
+
+# Block internal pages
+Disallow: /pages/reserve.html
+
+# Sitemap
+Sitemap: https://www.aumerleblanc.fr/sitemap.xml

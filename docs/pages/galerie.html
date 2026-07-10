@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galerie photos du restaurant Au Merle Blanc à Nancy. Entrées, plats, desserts, boissons, intérieur, terrasse, événements.">
+  <meta name="keywords" content="galerie photos restaurant Nancy, Au Merle Blanc, cuisine, intérieur, terrasse">
+  <meta name="author" content="Au Merle Blanc">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="canonical" href="https://www.aumerleblanc.fr/pages/galerie.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Galerie — Au Merle Blanc | Restaurant Nancy">
+  <meta property="og:description" content="Découvrez notre restaurant en images — cuisine, cadre, événements.">
+  <meta property="og:url" content="https://www.aumerleblanc.fr/pages/galerie.html">
+  <meta property="og:image" content="https://www.aumerleblanc.fr/assets/images/hero/AUMERLE11.jpg">
+  <meta property="og:image:alt" content="Galerie du restaurant Au Merle Blanc à Nancy">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Au Merle Blanc">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Galerie — Au Merle Blanc">
+  <meta name="twitter:description" content="Découvrez notre restaurant en images — cuisine, cadre, événements.">
+  <meta name="twitter:image" content="https://www.aumerleblanc.fr/assets/images/hero/AUMERLE11.jpg">
+  <title>Galerie — Au Merle Blanc | Restaurant Nancy</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo/merle-blanc-logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.json">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages/galerie.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- ═══ Loading Screen ═══ -->
+  <div class="loading-screen" id="loading-screen">
+    <div class="loading-logo text-shimmer" style="font-family:var(--font-heading);font-size:1.5rem;color:var(--color-accent);">AMB</div>
+    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+  </div>
+
+  <!-- ═══ Shared Components (mounted by JS) ═══ -->
+  <div id="announcement-mount"></div>
+  <div id="header-mount"></div>
+  <div id="mobile-menu-mount"></div>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════
+         PAGE HERO
+         ═══════════════════════════════════════════════ -->
+    <section class="page-hero">
+      <div class="page-hero-bg">
+        <img src="../assets/images/interior/AUMERLE22.jpg" alt="Galerie du restaurant Au Merle Blanc">
+      </div>
+      <div class="page-hero-content">
+        <span class="page-hero-subtitle reveal">En images</span>
+        <h1 class="page-hero-title reveal">Galerie</h1>
+        <div class="divider-simple reveal"></div>
+        <p class="reveal" style="color:var(--color-text-on-dark-muted);font-size:var(--text-lg);max-width:520px;margin:0 auto;">
+          Découvrez les saveurs, l'ambiance et les moments privilégiés d'Au Merle Blanc.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         GALLERY SECTION
+         ═══════════════════════════════════════════════ -->
+    <section class="section" style="background:var(--color-white);">
+      <div class="container">
+
+        <!-- Filter Bar — 7 luxury categories -->
+        <div class="gallery-filters reveal">
+          <button class="filter-btn active" data-filter="all">
+            <span>Tous</span>
+            <span class="filter-count">55</span>
+          </button>
+          <button class="filter-btn" data-filter="starters">
+            <span>Entrées</span>
+            <span class="filter-count">7</span>
+          </button>
+          <button class="filter-btn" data-filter="mains">
+            <span>Plats</span>
+            <span class="filter-count">15</span>
+          </button>
+          <button class="filter-btn" data-filter="desserts">
+            <span>Desserts</span>
+            <span class="filter-count">7</span>
+          </button>
+          <button class="filter-btn" data-filter="drinks">
+            <span>Boissons</span>
+            <span class="filter-count">2</span>
+          </button>
+          <button class="filter-btn" data-filter="restaurant">
+            <span>Restaurant</span>
+            <span class="filter-count">11</span>
+          </button>
+          <button class="filter-btn" data-filter="terrace">
+            <span>Terrasse</span>
+            <span class="filter-count">8</span>
+          </button>
+          <button class="filter-btn" data-filter="events">
+            <span>Événements</span>
+            <span class="filter-count">5</span>
+          </button>
+        </div>
+
+        <!-- Masonry Grid (populated by gallery.js) -->
+        <div class="gallery-grid" id="gallery-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         CTA SECTION
+         ═══════════════════════════════════════════════ -->
+    <section class="parallax-section" style="min-height:40vh;">
+      <div class="parallax-bg">
+        <img src="../assets/images/hero/AUMERLE45.jpg" alt="Restaurant la nuit">
+      </div>
+      <div class="parallax-overlay"></div>
+      <div class="parallax-content reveal">
+        <span class="section-subtitle" style="color:var(--color-accent-light);">Réservation</span>
+        <h2 style="color:var(--color-white);font-size:var(--text-3xl);margin-bottom:var(--space-md);">Envie de vivre l'expérience ?</h2>
+        <p style="color:rgba(255,255,255,0.7);margin-bottom:var(--space-xl);font-size:var(--text-lg);">
+          Réservez votre table et laissez-vous surprendre.
+        </p>
+        <div class="hero-buttons" style="justify-content:center;">
+          <a href="reserve.html" class="btn btn-gold btn-lg btn-shine">Réserver une Table</a>
+          <a href="tel:+33383327127" class="btn btn-outline btn-lg">📞 03 83 32 71 27</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       LIGHTBOX — Premium fullscreen image viewer
+       Glassmorphism overlay, zoom, swipe, captions.
+       ═══════════════════════════════════════════════ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Visionneuse d'image">
+
+    <!-- Top bar: category, caption, counter, close -->
+    <div class="lightbox-header">
+      <div class="lightbox-info">
+        <span class="lightbox-category" id="lightbox-category"></span>
+        <span class="lightbox-caption" id="lightbox-caption"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="lightbox-counter" id="lightbox-counter"></span>
+        <button class="lightbox-close" aria-label="Fermer la visionneuse">&times;</button>
+      </div>
+    </div>
+
+    <!-- Image area with navigation -->
+    <div class="lightbox-image-area">
+      <button class="lightbox-nav lightbox-prev" aria-label="Image précédente">&#8249;</button>
+
+      <div class="lightbox-image-wrap">
+        <img class="lightbox-image" id="lightbox-img" src="" alt="">
+      </div>
+
+      <button class="lightbox-nav lightbox-next" aria-label="Image suivante">&#8250;</button>
+    </div>
+
+    <!-- Footer bar: zoom hint -->
+    <div class="lightbox-footer">
+      <span class="lightbox-zoom-hint">Cliquer pour zoomer · Swipe ou ← → pour naviguer · Esc pour fermer</span>
+    </div>
+
+  </div>
+
+  <!-- ═══ Shared Footer (mounted by JS) ═══ -->
+  <div id="footer-mount"></div>
+  <div id="back-to-top-mount"></div>
+
+  <!-- ═══ Scripts ═══ -->
+  <script src="../js/config.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/gallery.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

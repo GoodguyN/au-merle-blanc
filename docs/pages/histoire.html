@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="L'histoire du restaurant Au Merle Blanc à Nancy. De 1995 à aujourd'hui, 30 ans de passion gastronomique.">
+  <meta name="keywords" content="histoire Au Merle Blanc, restaurant Nancy, Les Feuillants, depuis 1995, cuisine française">
+  <meta name="author" content="Au Merle Blanc">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="canonical" href="https://www.aumerleblanc.fr/pages/histoire.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Notre Histoire — Au Merle Blanc | Restaurant Nancy">
+  <meta property="og:description" content="De Les Feuillants à Au Merle Blanc, 30 ans de cuisine française à Nancy.">
+  <meta property="og:url" content="https://www.aumerleblanc.fr/pages/histoire.html">
+  <meta property="og:image" content="https://www.aumerleblanc.fr/assets/images/interior/AUMERLE43.jpg">
+  <meta property="og:image:alt" content="Intérieur du restaurant Au Merle Blanc à Nancy">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Au Merle Blanc">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Notre Histoire — Au Merle Blanc">
+  <meta name="twitter:description" content="De Les Feuillants à Au Merle Blanc, 30 ans de cuisine française à Nancy.">
+  <meta name="twitter:image" content="https://www.aumerleblanc.fr/assets/images/interior/AUMERLE43.jpg">
+  <title>Notre Histoire — Au Merle Blanc | Restaurant Nancy</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo/merle-blanc-logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages/histoire.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- ─────────────────────────────────────────────
+       LOADING SCREEN — Splash with logo animation
+       ───────────────────────────────────────────── -->
+  <div class="loading-screen" id="loading-screen">
+    <div class="loading-logo text-shimmer" style="font-family:var(--font-heading);font-size:1.5rem;color:var(--color-accent);">AMB</div>
+    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────
+       SHARED COMPONENTS — Header, nav, announcement (mounted by JS)
+       ───────────────────────────────────────────── -->
+  <div id="announcement-mount"></div>
+  <div id="header-mount"></div>
+  <div id="mobile-menu-mount"></div>
+
+  <main>
+
+    <!-- ─────────────────────────────────────────────
+         PAGE HERO — Full-width banner with title
+         ───────────────────────────────────────────── -->
+    <section class="page-hero">
+      <div class="page-hero-bg">
+        <img src="../assets/images/interior/AUMERLE13.jpg" alt="Histoire du restaurant">
+      </div>
+      <div class="page-hero-content">
+        <span class="page-hero-subtitle reveal">Depuis 1995</span>
+        <h1 class="page-hero-title reveal">Notre Histoire</h1>
+        <div class="divider-simple reveal"></div>
+        <p class="reveal" style="color:var(--color-text-on-dark-muted);font-size:var(--text-lg);">30 ans de passion au service de la gastronomie nancéienne.</p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         INTRODUCTION — Chef story and restaurant origin
+         ───────────────────────────────────────────── -->
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div class="split-content reveal-left">
+            <span class="section-subtitle">À propos</span>
+            <h2 class="section-title">Une passion transmise<br>à chaque assiette</h2>
+            <p>Pour ceux qui le connaissaient, c'est l'ancien patron du restaurant Les Feuillants qui a ouvert cet endroit accueillant et chaleureux. C'est donc les yeux fermés, et la bouche ouverte qu'on vient passer un bon moment plein de goût et de gourmandise, au Merle Blanc.</p>
+            <p class="text-muted" style="margin-top:var(--space-md);">Le chef d'Au Merle Blanc aime marier classiques et touches contemporaines : des sauces remarquables et des compositions qui revisitent parfois des saveurs lorraines, signe d'une carte qui change au fil des saisons.</p>
+          </div>
+          <div class="split-image img-zoom reveal-right">
+            <img src="../assets/images/interior/AUMERLE2.jpg" alt="Salle du restaurant">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         PHILOSOPHY CARDS — Three core values
+         ───────────────────────────────────────────── -->
+    <section class="section philosophy-section">
+      <div class="container text-center">
+        <span class="section-subtitle reveal">Notre Philosophie</span>
+        <h2 class="section-title reveal" style="margin-left:auto;margin-right:auto;">Les Piliers de Notre Cuisine</h2>
+        <div class="philosophy-cards" data-stagger style="margin-top:var(--space-2xl);">
+          <div class="philosophy-card reveal">
+            <div class="philosophy-card-icon">🌱</div>
+            <h3>Produits Frais</h3>
+            <p>Nous sélectionnons des produits de saison, frais et de qualité, auprès de producteurs locaux engagés.</p>
+          </div>
+          <div class="philosophy-card reveal">
+            <div class="philosophy-card-icon">⚖</div>
+            <h3>Équilibre des Saveurs</h3>
+            <p>Chaque plat est une harmonie de saveurs, cuisson maîtrisée et présentation soignée.</p>
+          </div>
+          <div class="philosophy-card reveal">
+            <div class="philosophy-card-icon">❤</div>
+            <h3>Service Chaleureux</h3>
+            <p>Un accueil sincère et un service aux petits soins pour que chaque visite soit mémorable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         TIMELINE — Restaurant milestones from 1995 to today
+         ───────────────────────────────────────────── -->
+    <section class="section">
+      <div class="container">
+        <span class="section-subtitle reveal text-center" style="display:block;text-align:center;">Chronologie</span>
+        <h2 class="section-title reveal text-center" style="margin-left:auto;margin-right:auto;">Notre Parcours</h2>
+        <div class="divider-simple text-center reveal" style="margin:var(--space-md) auto var(--space-3xl);background:var(--color-accent);"></div>
+
+        <div class="timeline">
+          <!-- 1995 -->
+          <div class="timeline-item reveal-left">
+            <div class="timeline-year">
+              <div class="timeline-year-number">1995</div>
+            </div>
+            <div class="timeline-content">
+              <h3>Les Feuillants Voient le Jour</h3>
+              <p>Le restaurant Les Feuillants est créé à Nancy, rapidement reconnu pour sa cuisine française soignée et son accueil chaleureux.</p>
+            </div>
+          </div>
+          <!-- 2000s -->
+          <div class="timeline-item reveal-right">
+            <div class="timeline-year">
+              <div class="timeline-year-number">2000s</div>
+            </div>
+            <div class="timeline-content">
+              <h3>Une Réputation Solidifiée</h3>
+              <p>Pendant plus de vingt ans, Les Feuillants s'impose comme une adresse incontournable de la gastronomie nancéienne.</p>
+            </div>
+          </div>
+          <!-- 2015 -->
+          <div class="timeline-item reveal-left">
+            <div class="timeline-year">
+              <div class="timeline-year-number">2015</div>
+            </div>
+            <div class="timeline-content">
+              <h3>Naissance d'Au Merle Blanc</h3>
+              <p>Le chef-fondateur lance un nouveau concept : Au Merle Blanc, un lieu accueillant alliant classiques et touches contemporaines.</p>
+            </div>
+          </div>
+          <!-- 2025 -->
+          <div class="timeline-item reveal-right">
+            <div class="timeline-year">
+              <div class="timeline-year-number">2025</div>
+            </div>
+            <div class="timeline-content">
+              <h3>30 Ans de Passion</h3>
+              <p>Trois décennies déjà depuis la création en 1995. Une aventure gastronomique qui continue de ravir les palais nancéiens.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         PRESS QUOTE — Le Petit Futé testimonial
+         ───────────────────────────────────────────── -->
+    <section class="section press-section dark-section text-center grain-overlay">
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="press-quote reveal">
+          <span class="section-subtitle" style="color:var(--color-accent-light);">La Presse</span>
+          <blockquote style="margin-top:var(--space-xl);">
+            « C'est donc les yeux fermés, et la bouche ouverte qu'on vient passer un bon moment plein de goût et de gourmandise, au Merle Blanc. »
+          </blockquote>
+          <div class="divider-simple text-center" style="margin:var(--space-lg) auto;background:var(--color-accent);"></div>
+          <p class="press-source">Le Petit Futé</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         IMAGE GRID — Restaurant atmosphere gallery
+         ───────────────────────────────────────────── -->
+    <section class="section" style="background:var(--color-white);">
+      <div class="container">
+        <h2 class="section-title text-center reveal" style="margin-left:auto;margin-right:auto;">L'Esprit Merle Blanc</h2>
+        <div class="about-grid">
+          <div class="about-grid-item img-zoom reveal">
+            <img src="../assets/images/interior/AUMERLE6.jpg" alt="Ambiance restaurant">
+          </div>
+          <div class="about-grid-item img-zoom reveal">
+            <img src="../assets/images/food/AUMERLE9.jpg" alt="Plat du chef">
+          </div>
+          <div class="about-grid-item img-zoom reveal">
+            <img src="../assets/images/desserts/AUMERLE37.jpg" alt="Dessert signature">
+          </div>
+          <div class="about-grid-item img-zoom reveal">
+            <img src="../assets/images/exterior/AUMERLE7.jpg" alt="Vue extérieure">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         CTA — Reservation call to action
+         ───────────────────────────────────────────── -->
+    <section class="parallax-section" style="min-height:40vh;">
+      <div class="parallax-bg">
+        <img src="../assets/images/hero/AUMERLE47.jpg" alt="Restaurant">
+      </div>
+      <div class="parallax-overlay"></div>
+      <div class="parallax-content reveal">
+        <h2 style="color:var(--color-white);margin-bottom:var(--space-md);">Venez nous rendre visite</h2>
+        <p style="color:rgba(255,255,255,0.7);margin-bottom:var(--space-xl);">8 Rue des Ponts, 54000 Nancy</p>
+        <a href="reserve.html" class="btn btn-gold btn-lg btn-shine">Réserver une Table</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─────────────────────────────────────────────
+       FOOTER — Mounted by JS
+       ───────────────────────────────────────────── -->
+  <div id="footer-mount"></div>
+  <div id="back-to-top-mount"></div>
+
+  <!-- ─────────────────────────────────────────────
+       SCRIPTS — Loaded in dependency order
+       ───────────────────────────────────────────── -->
+  <script src="../js/config.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

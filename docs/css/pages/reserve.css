@@ -1,0 +1,770 @@
+/* ============================================================
+    RESERVE.CSS — Reservation Page: Form, Validation, Popup
+    ============================================================ */
+
+/* == TABLE OF CONTENTS =====================================
+   1. Page Hero (shared)
+   2. Reservation Grid / Form Card
+   3. Form Layout / Input Wrapper (icon)
+   4. Validation States
+   5. Day Info Banner
+   6. Submit Button
+   7. Sidebar
+   8. Button overrides for modal
+   9. Reduced Motion
+   ============================================================ */
+
+/* ── Page Hero (shared) ── */
+.page-hero {
+  position: relative;
+  height: 55vh;
+  min-height: 360px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.page-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.4) 0%,
+    rgba(10, 10, 10, 0.6) 60%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--space-lg);
+}
+
+.page-hero-subtitle {
+  display: inline-block;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+}
+
+.page-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--color-white);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+.divider-simple {
+  width: 60px;
+  height: 2px;
+  background: var(--color-accent);
+  margin: 0 auto var(--space-lg);
+}
+
+/* ── Reservation Grid ── */
+.reserve-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--space-3xl);
+  align-items: start;
+}
+
+/* ── Form Card ── */
+.reserve-form-card {
+  background: var(--color-white);
+  padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border-light);
+  transition: box-shadow 0.4s ease;
+}
+
+.reserve-form-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.reserve-form-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.reserve-form-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+  color: var(--color-white);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-md);
+}
+
+.reserve-form-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  color: var(--color-text-dark);
+  margin: 0;
+}
+
+/* ── Form Layout ── */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.form-row-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.required {
+  color: var(--color-accent);
+}
+
+/* ── Input Wrapper (icon) ── */
+.form-input-wrapper {
+  position: relative;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 14px 16px 14px 46px;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text-dark);
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--color-text-light);
+  opacity: 0.7;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(201,169,110,0.12);
+}
+
+.form-input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-light);
+  pointer-events: none;
+  display: flex;
+  transition: color 0.3s ease;
+}
+
+.form-input:focus ~ .form-input-icon,
+.form-select:focus ~ .form-input-icon {
+  color: var(--color-accent);
+}
+
+/* Select specific */
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23777' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+.form-input-icon--select {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.form-select + .form-input-icon--select ~ .form-input-icon:not(.form-input-icon--select) {
+  display: none;
+}
+
+/* Textarea */
+.form-textarea {
+  min-height: 100px;
+  padding-left: 16px;
+  resize: vertical;
+}
+
+/* Character count */
+.form-charcount {
+  display: block;
+  text-align: right;
+  font-size: var(--text-xs);
+  color: var(--color-text-light);
+  margin-top: var(--space-2xs);
+  opacity: 0.7;
+}
+
+/* ── Validation States ── */
+.form-error {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-error);
+  margin-top: 6px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  max-height: 0;
+  overflow: hidden;
+}
+
+/* Error state */
+.form-group.error .form-input,
+.form-group.error .form-select,
+.form-group.error .form-textarea {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(196,84,84,0.1);
+}
+
+.form-group.error .form-error {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 40px;
+}
+
+.form-group.error .form-input-icon {
+  color: var(--color-error);
+}
+
+/* Valid state */
+.form-group.valid .form-input,
+.form-group.valid .form-select,
+.form-group.valid .form-textarea {
+  border-color: var(--color-success);
+}
+
+.form-group.valid .form-input-icon {
+  color: var(--color-success);
+}
+
+/* Shake animation on error */
+@keyframes fieldShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.form-group.shake {
+  animation: fieldShake 0.4s ease;
+}
+
+/* ── Day Info Banner ── */
+.reserve-day-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 12px var(--space-md);
+  background: rgba(201,169,110,0.08);
+  border: 1px solid rgba(201,169,110,0.15);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-accent-dark);
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.3s ease, max-height 0.3s ease, padding 0.3s ease, margin 0.3s ease;
+  padding: 0 var(--space-md);
+  margin-bottom: 0;
+}
+
+.reserve-day-info.visible {
+  opacity: 1;
+  max-height: 60px;
+  padding: 12px var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.reserve-day-info.closed {
+  background: rgba(196,84,84,0.08);
+  border-color: rgba(196,84,84,0.15);
+  color: var(--color-error);
+}
+
+.reserve-day-info-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* ── Submit Button ── */
+.w-full {
+  width: 100%;
+}
+
+.btn-text,
+.btn-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+/* Spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Sidebar ── */
+.reserve-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  position: sticky;
+  top: 100px;
+}
+
+/* Phone CTA */
+.reserve-phone-cta {
+  text-align: center;
+  padding: var(--space-2xl);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  border-radius: var(--radius-lg);
+  color: var(--color-white);
+}
+
+.reserve-phone-cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: rgba(201,169,110,0.15);
+  border-radius: var(--radius-full);
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+}
+
+.reserve-phone-cta h3 {
+  color: var(--color-white);
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.reserve-phone-cta p {
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.reserve-phone-number {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  color: var(--color-accent);
+  font-weight: 700;
+  display: block;
+  margin-bottom: var(--space-md);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.reserve-phone-number:hover {
+  color: var(--color-accent-light);
+}
+
+/* Hours Visual */
+.hours-visual {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  border: 1px solid var(--color-border-light);
+}
+
+.hours-visual-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+
+.hours-visual-grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-xs) var(--space-md);
+  align-items: center;
+}
+
+.hours-visual-day {
+  font-weight: 500;
+  font-size: var(--text-sm);
+}
+
+.hours-visual-dots {
+  border-bottom: 1px dotted var(--color-border);
+  min-width: 40px;
+}
+
+.hours-visual-time {
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+  text-align: right;
+}
+
+.hours-visual-time.closed {
+  color: var(--color-error);
+  font-style: italic;
+}
+
+.hours-visual-time.dinner {
+  color: var(--color-accent-dark);
+  font-weight: 500;
+}
+
+.dinner-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: rgba(201,169,110,0.12);
+  color: var(--color-accent-dark);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: var(--space-2xs);
+}
+
+/* ══════════════════════════════════════════════════════════
+   CONFIRMATION MODAL
+   ══════════════════════════════════════════════════════════ */
+
+.reserve-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,10,0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.reserve-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.reserve-modal {
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+}
+
+.reserve-modal-overlay.active .reserve-modal {
+  transform: translateY(0) scale(1);
+}
+
+.reserve-modal-close {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  color: var(--color-text-light);
+  transition: background 0.3s ease, color 0.3s ease;
+  z-index: 2;
+}
+
+.reserve-modal-close:hover {
+  background: var(--color-border-light);
+  color: var(--color-text-dark);
+}
+
+/* Modal Header */
+.reserve-modal-header {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-2xl) var(--space-lg);
+}
+
+.reserve-modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  background: rgba(201,169,110,0.1);
+  border-radius: var(--radius-full);
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+}
+
+.reserve-modal-header h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-text-dark);
+  margin-bottom: var(--space-xs);
+}
+
+.reserve-modal-subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+/* Modal Body */
+.reserve-modal-body {
+  padding: 0 var(--space-2xl) var(--space-lg);
+}
+
+.reserve-modal-details {
+  background: var(--color-cream);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+
+.reserve-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.reserve-detail-row:last-child {
+  border-bottom: none;
+}
+
+.reserve-detail-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.reserve-detail-value {
+  font-size: var(--text-sm);
+  color: var(--color-text-dark);
+  font-weight: 600;
+  text-align: right;
+  max-width: 60%;
+  word-break: break-word;
+}
+
+/* Modal Footer */
+.reserve-modal-footer {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-2xl) var(--space-2xl);
+  justify-content: flex-end;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SUCCESS MODAL
+   ══════════════════════════════════════════════════════════ */
+
+.reserve-success-modal {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-2xl);
+}
+
+.reserve-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  background: rgba(74,124,89,0.1);
+  border-radius: var(--radius-full);
+  color: var(--color-success);
+  margin-bottom: var(--space-xl);
+}
+
+@keyframes successPulse {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.reserve-success-icon {
+  animation: successPulse 0.6s var(--ease-out);
+}
+
+.reserve-success-modal h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  color: var(--color-text-dark);
+  margin-bottom: var(--space-sm);
+}
+
+.reserve-success-modal p {
+  color: var(--color-text-light);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0 auto var(--space-xl);
+}
+
+.reserve-success-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Button overrides for modal ── */
+.reserve-modal .btn {
+  border-radius: var(--radius-md);
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════ */
+
+@media (max-width: 1023px) {
+  .reserve-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .reserve-sidebar {
+    position: static;
+  }
+
+  .reserve-sidebar > :first-child {
+    order: -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .reserve-form-card {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .form-row,
+  .form-row-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .reserve-modal {
+    max-width: 100%;
+    margin: var(--space-md);
+    max-height: 95vh;
+  }
+
+  .reserve-modal-header {
+    padding: var(--space-xl) var(--space-lg) var(--space-md);
+  }
+
+  .reserve-modal-body {
+    padding: 0 var(--space-lg) var(--space-md);
+  }
+
+  .reserve-modal-footer {
+    padding: var(--space-md) var(--space-lg) var(--space-xl);
+    flex-direction: column;
+  }
+
+  .reserve-modal-footer .btn {
+    width: 100%;
+  }
+
+  .reserve-success-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .reserve-success-actions .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 479px) {
+  .page-hero {
+    min-height: 40vh;
+  }
+
+  .reserve-form-card {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 16px; /* prevent iOS zoom */
+  }
+
+  .hours-visual {
+    padding: var(--space-md);
+  }
+
+  .hours-visual-grid {
+    gap: var(--space-2xs) var(--space-sm);
+  }
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .reserve-modal,
+  .reserve-modal-overlay,
+  .form-error,
+  .reserve-day-info,
+  .reserve-success-icon,
+  .form-group.shake {
+    transition: none !important;
+    animation: none !important;
+  }
+}

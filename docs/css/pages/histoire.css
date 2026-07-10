@@ -1,0 +1,209 @@
+/* ============================================================
+    HISTOIRE.CSS — History / About Page Styles
+    ============================================================ */
+
+/* == TABLE OF CONTENTS =====================================
+   1. Timeline
+   2. Philosophy Section
+   3. Press / Awards Section
+   4. About Grid
+   ============================================================ */
+
+/* ── Timeline ── */
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-xl) 0;
+}
+
+/* Vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-accent), var(--color-border));
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  margin-bottom: var(--space-3xl);
+}
+
+/* Timeline dot */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: var(--space-md);
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  background: var(--color-accent);
+  border: 3px solid var(--color-white);
+  border-radius: var(--radius-full);
+  z-index: 2;
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-year {
+  text-align: right;
+  padding-right: var(--space-2xl);
+}
+
+.timeline-year-number {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  color: var(--color-accent);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.timeline-content {
+  padding-left: var(--space-2xl);
+}
+
+.timeline-content h3 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.timeline-content p {
+  color: var(--color-text-light);
+  font-size: var(--text-base);
+  line-height: 1.8;
+}
+
+/* Alternating timeline layout */
+.timeline-item:nth-child(even) .timeline-year {
+  order: 2;
+  text-align: left;
+  padding-right: 0;
+  padding-left: var(--space-2xl);
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+  order: 1;
+  padding-left: 0;
+  padding-right: var(--space-2xl);
+  text-align: right;
+}
+
+/* ── Philosophy Section ── */
+.philosophy-section {
+  background: var(--color-cream);
+}
+
+.philosophy-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.philosophy-card {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+.philosophy-card-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  transition: all var(--transition-base);
+}
+
+.philosophy-card:hover .philosophy-card-icon {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.philosophy-card h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-sm);
+}
+
+.philosophy-card p {
+  font-size: var(--text-sm);
+  color: var(--color-text-light);
+}
+
+/* ── Press/Awards Section ── */
+.press-section {
+  background: var(--color-primary);
+}
+
+.press-quote {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.press-quote blockquote {
+  font-family: var(--font-accent);
+  font-size: var(--text-2xl);
+  font-style: italic;
+  color: var(--color-text-on-dark);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+  position: relative;
+}
+
+.press-quote blockquote::before {
+  content: '\201C';
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  color: var(--color-accent);
+  opacity: 0.2;
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 1;
+}
+
+.press-source {
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── About Grid ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-2xl);
+}
+
+.about-grid-item {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  aspect-ratio: 4/3;
+}
+
+.about-grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.about-grid-item:hover img {
+  transform: scale(1.05);
+}

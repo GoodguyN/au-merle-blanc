@@ -1,0 +1,132 @@
+{
+  "categories": [
+    { "id": "tous", "label": "Toutes", "icon": "📰" },
+    { "id": "evenement", "label": "Événements", "icon": "🎉" },
+    { "id": "menu", "label": "La Carte", "icon": "🍽" },
+    { "id": "saison", "label": "Saison", "icon": "🍂" },
+    { "id": "info", "label": "Informations", "icon": "📢" },
+    { "id": "prestation", "label": "Prestations", "icon": "✨" }
+  ],
+  "announcements": [
+    {
+      "id": 1,
+      "title": "Fermeture exceptionnelle — 14 et 15 juillet",
+      "date": "2026-07-08",
+      "category": "info",
+      "image": "../assets/images/hero/AUMERLE45.jpg",
+      "description": "Le restaurant sera exceptionnellement fermé les 14 et 15 juillet 2026 pour congé annuel. Nous vous accueillons de nouveau le mercredi 16 juillet à midi. Merci de votre compréhension.",
+      "pinned": true,
+      "expiry": "2026-07-16"
+    },
+    {
+      "id": 2,
+      "title": "Nouvelle carte d'été — Découvrez nos créations",
+      "date": "2026-06-20",
+      "category": "menu",
+      "image": "../assets/images/food/AUMERLE33.jpg",
+      "description": "Le chef vous propose une nouvelle carte d'été mise à jour avec des produits frais de saison. Tomates anciennes, pois du jour, fraises gariguette... Venez découvrir nos nouvelles créations.",
+      "pinned": false,
+      "expiry": "2026-09-30"
+    },
+    {
+      "id": 3,
+      "title": "Soirée爵士 — Vendredi 25 juillet",
+      "date": "2026-07-01",
+      "category": "evenement",
+      "image": "../assets/images/interior/AUMERLE22.jpg",
+      "description": "Venez profiter d'une soirée exceptionnelle avec un duo de jazz en live. Menu spécial 5 services accompagné de vins au choix. Réservation obligatoire, places limitées à 30 couverts.",
+      "pinned": true,
+      "expiry": "2026-07-26"
+    },
+    {
+      "id": 4,
+      "title": "Les vendredis et samedis soirs sont de retour",
+      "date": "2026-06-15",
+      "category": "info",
+      "image": "../assets/images/hero/AUMERLE47.jpg",
+      "description": "Bonne nouvelle ! Nous avons réouvert le service du soir les vendredis et samedis. De 19h00 à 20h30, venez savourer notre carte au complet dans une ambiance tamisée et chaleureuse.",
+      "pinned": false,
+      "expiry": "2026-12-31"
+    },
+    {
+      "id": 5,
+      "title": "Menu dégustation — 7 services au menu",
+      "date": "2026-05-10",
+      "category": "prestation",
+      "image": "../assets/images/food/AUMERLE10.jpg",
+      "description": "Découvrez notre menu dégustation en 7 services, une odyssée gastronomique à 85€ par personne. Accords mets et vins proposés en option. Réservation 48h à l'avance.",
+      "pinned": false,
+      "expiry": "2026-12-31"
+    },
+    {
+      "id": 6,
+      "title": "La truffe noire est arrivée",
+      "date": "2026-01-15",
+      "category": "saison",
+      "image": "../assets/images/food/AUMERLE38.jpg",
+      "description": "La truffe noire du Périgord est de retour en cuisine. Le chef l'a intégrée à plusieurs plats de la carte : velouté truffé, risotto truffé, et omelette aux truffes. Une expérience à ne pas manquer.",
+      "pinned": false,
+      "expiry": "2026-03-31"
+    },
+    {
+      "id": 7,
+      "title": "Événements privés et séminaires",
+      "date": "2026-03-01",
+      "category": "prestation",
+      "image": "../assets/images/events/AUMERLE26.jpg",
+      "description": "Vous organisez un événement privé, un anniversaire ou un séminaire ? Le Merle Blanc met à disposition sa salle privée pour vos moments spéciaux. Menus sur mesure, de 20 à 50 personnes.",
+      "pinned": false,
+      "expiry": "2026-12-31"
+    },
+    {
+      "id": 8,
+      "title": "Chef invité — Étoilé Michelin le 8 août",
+      "date": "2026-07-05",
+      "category": "evenement",
+      "image": "../assets/images/food/AUMERLE41.jpg",
+      "description": "Pour une soirée unique, le Chef Martin Dubois, étoilé Michelin de l'auberge du Vieux Puits, nous rejoindra en cuisine le 8 août. Un menu exclusif en 5 services inspiré de la truffe noire et des produits du terroir. Places limitées à 24 convives — réservation obligatoire.",
+      "pinned": true,
+      "expiry": "2026-08-09"
+    },
+    {
+      "id": 9,
+      "title": "Nouveau menu végétarien",
+      "date": "2026-07-03",
+      "category": "menu",
+      "image": "../assets/images/food/AUMERLE15.jpg",
+      "description": "Le chef vous présente son nouveau menu dégustation végétarien en 5 services. Légumes de saison, fromages affinés et créations sucrées pour un parcours gustatif entièrement sans viande ni poisson. Dès 55€ par personne.",
+      "pinned": false,
+      "expiry": "2026-12-31"
+    },
+    {
+      "id": 10,
+      "title": "Brunch du dimanche — Nouveau !!",
+      "date": "2026-07-02",
+      "category": "prestation",
+      "image": "../assets/images/interior/AUMERLE28.jpg",
+      "description": "À partir du dimanche 13 juillet, retrouvez-nous pour un brunch dominical de 11h30 à 14h30. Viennoiseries maison, œufs Bénédicte, jus pressé, et un ver de crémant inclus. 39€ par personne, 18€ pour les enfants de moins de 10 ans.",
+      "pinned": false,
+      "expiry": "2026-12-31"
+    },
+    {
+      "id": 11,
+      "title": "Soirée dégustation Bourgogne — 12 septembre",
+      "date": "2026-07-07",
+      "category": "evenement",
+      "image": "../assets/images/interior/AUMERLE24.jpg",
+      "description": "Plongez dans les grands crus de Bourgogne lors d'une soirée dégustation le 12 septembre. Six vins emblématiques — Puligny-Montrachet, Chambolle-Musigny, Gevrey-Chambertin — servis avec un menu accordé en 6 temps. 95€ par personne, réservation avant le 5 septembre.",
+      "pinned": false,
+      "expiry": "2026-09-13"
+    },
+    {
+      "id": 12,
+      "title": "Nos vins de septembre",
+      "date": "2026-07-10",
+      "category": "saison",
+      "image": "../assets/images/food/AUMERLE36.jpg",
+      "description": "La rentrée s'annonce savoureuse avec notre nouvelle sélection de vins de septembre. Côtes-du-Rhône millésimé, Beaujolais primeur et un sauvignon blanc de Loire en exclusive. Demandez la carte des vins à votre serveur.",
+      "pinned": false,
+      "expiry": "2026-09-30"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://www.aumerleblanc.fr/</loc>
+    <lastmod>2026-07-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.aumerleblanc.fr/assets/images/hero/AUMERLE11.jpg</image:loc>
+      <image:title>Au Merle Blanc — Restaurant Cuisine Française Nancy</image:title>
+    </image:image>
+  </url>
+
+  <!-- La Carte -->
+  <url>
+    <loc>https://www.aumerleblanc.fr/pages/carte.html</loc>
+    <lastmod>2026-07-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Réservation -->
+  <url>
+    <loc>https://www.aumerleblanc.fr/pages/reserve.html</loc>
+    <lastmod>2026-07-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Calendrier -->
+  <url>
+    <loc>https://www.aumerleblanc.fr/pages/calendrier.html</loc>
+    <lastmod>2026-07-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Actualités -->
+  <url>
+    <loc>https://www.aumerleblanc.fr/pages/actualites.html</loc>
+    <lastmod>2026-07-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Contact -->
+  <url>
+    <loc>https://www.aumerleblanc.fr/pages/contact.html</loc>
+    <lastmod>2026-07-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Notre Histoire -->
+  <url>
+    <loc>https://www.aumerleblanc.fr/pages/histoire.html</loc>
+    <lastmod>2026-07-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Galerie -->
+  <url>
+    <loc>https://www.aumerleblanc.fr/pages/galerie.html</loc>
+    <lastmod>2026-07-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>

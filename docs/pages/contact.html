@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contactez le restaurant Au Merle Blanc à Nancy. Adresse, téléphone, formulaire de contact.">
+  <meta name="keywords" content="contact restaurant Nancy, Au Merle Blanc, téléphone, adresse, formulaire">
+  <meta name="author" content="Au Merle Blanc">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="canonical" href="https://www.aumerleblanc.fr/pages/contact.html">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="Contact — Au Merle Blanc | Restaurant Nancy">
+  <meta property="og:description" content="8 Rue des Ponts, 54000 Nancy. Appelez-nous ou envoyez-nous un message.">
+  <meta property="og:url" content="https://www.aumerleblanc.fr/pages/contact.html">
+  <meta property="og:image" content="https://www.aumerleblanc.fr/assets/images/exterior/AUMERLE14.jpg">
+  <meta property="og:image:alt" content="Façade du restaurant Au Merle Blanc à Nancy">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Au Merle Blanc">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact — Au Merle Blanc">
+  <meta name="twitter:description" content="8 Rue des Ponts, 54000 Nancy. Appelez-nous ou envoyez-nous un message.">
+  <meta name="twitter:image" content="https://www.aumerleblanc.fr/assets/images/exterior/AUMERLE14.jpg">
+  <title>Contact — Au Merle Blanc | Restaurant Nancy</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo/merle-blanc-logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages/contact.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- ─────────────────────────────────────────────
+       LOADING SCREEN — Splash with logo animation
+       ───────────────────────────────────────────── -->
+  <div class="loading-screen" id="loading-screen">
+    <div class="loading-logo text-shimmer" style="font-family:var(--font-heading);font-size:1.5rem;color:var(--color-accent);">AMB</div>
+    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────
+       SHARED COMPONENTS — Header, nav, announcement (mounted by JS)
+       ───────────────────────────────────────────── -->
+  <div id="announcement-mount"></div>
+  <div id="header-mount"></div>
+  <div id="mobile-menu-mount"></div>
+
+  <main>
+
+    <!-- ─────────────────────────────────────────────
+         PAGE HERO — Full-width banner with title
+         ───────────────────────────────────────────── -->
+    <section class="page-hero">
+      <div class="page-hero-bg">
+        <img src="../assets/images/exterior/AUMERLE14.jpg" alt="Façade du restaurant">
+      </div>
+      <div class="page-hero-content">
+        <span class="page-hero-subtitle reveal">À vos côtés</span>
+        <h1 class="page-hero-title reveal">Contact</h1>
+        <div class="divider-simple reveal"></div>
+        <p class="reveal" style="color:var(--color-text-on-dark-muted);font-size:var(--text-lg);">N'hésitez pas à nous contacter pour toute question.</p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         CONTACT CARDS — Address, phone, hours summary
+         ───────────────────────────────────────────── -->
+    <section class="section" style="background:var(--color-white);">
+      <div class="container">
+        <div class="contact-cards" data-stagger>
+
+          <div class="info-card reveal">
+            <div class="info-card-icon">📍</div>
+            <h3 class="info-card-title">Adresse</h3>
+            <p class="info-card-text">
+              8 Rue des Ponts<br>
+              54000 Nancy<br>
+              France
+            </p>
+          </div>
+
+          <div class="info-card reveal">
+            <div class="info-card-icon">📞</div>
+            <h3 class="info-card-title">Téléphone</h3>
+            <p class="info-card-text">
+              <a href="tel:+33383327127" style="color:var(--color-accent);font-weight:var(--weight-bold);">03 83 32 71 27</a>
+            </p>
+          </div>
+
+          <div class="info-card reveal">
+            <div class="info-card-icon">🕐</div>
+            <h3 class="info-card-title">Horaires</h3>
+            <p class="info-card-text">
+              Midi : Lun-Sam<br>
+              Soir : Ven &amp; Sam (réservation)<br>
+              Fermé le dimanche
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         CONTACT FORM — Message form with info sidebar
+         ───────────────────────────────────────────── -->
+    <section class="section contact-form-section">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- Form -->
+          <div class="contact-form-side reveal-left">
+            <h2 style="font-size:var(--text-2xl);margin-bottom:var(--space-sm);">Envoyez-nous un message</h2>
+            <p class="text-muted" style="margin-bottom:var(--space-xl);">Nous vous répondrons dans les meilleurs délais.</p>
+
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Nom</label>
+                <input class="form-input" type="text" id="contact-name" name="name" placeholder="Votre nom" required>
+                <span class="form-error">Veuillez entrer votre nom.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email</label>
+                <input class="form-input" type="email" id="contact-email" name="email" placeholder="votre@email.fr" required>
+                <span class="form-error">Veuillez entrer un email valide.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-subject">Sujet</label>
+                <select class="form-select" id="contact-subject" name="subject">
+                  <option value="">Choisir un sujet</option>
+                  <option value="reservation">Réservation</option>
+                  <option value="info">Demande d'informations</option>
+                  <option value="event">Événement privé</option>
+                  <option value="other">Autre</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Message</label>
+                <textarea class="form-textarea" id="contact-message" name="message" placeholder="Votre message..." required></textarea>
+                <span class="form-error">Veuillez entrer un message.</span>
+              </div>
+              <button type="submit" class="btn btn-gold btn-lg btn-shine w-full">Envoyer le Message</button>
+            </form>
+
+            <div class="form-success-message" id="form-success">
+              <p style="font-size:var(--text-xl);margin-bottom:var(--space-sm);">✓ Message envoyé !</p>
+              <p>Merci pour votre message. Nous vous répondrons très rapidement.</p>
+            </div>
+          </div>
+
+          <!-- Info Side -->
+          <div class="contact-info-side reveal-right">
+
+            <!-- Phone CTA -->
+            <a href="tel:+33383327127" class="phone-cta">
+              <div class="phone-cta-icon">📞</div>
+              <div>
+                <div class="phone-cta-text">Appelez-nous directement</div>
+                <div class="phone-cta-number">03 83 32 71 27</div>
+              </div>
+            </a>
+
+            <!-- Hours -->
+            <div class="hours-display">
+              <h3 class="hours-display-title">Horaires d'ouverture</h3>
+              <div id="hours-table"></div>
+            </div>
+
+            <!-- Address -->
+            <div class="address-block">
+              <h4>📍 Nous Trouver</h4>
+              <p>
+                <strong>8 Rue des Ponts</strong><br>
+                54000 Nancy, France<br><br>
+                À deux pas du <a href="https://maps.google.com/?q=Marché+Central+Nancy" target="_blank" rel="noopener noreferrer">Marché Central</a>,<br>
+                au cœur de Nancy.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         MAP — Google Maps embed
+         ───────────────────────────────────────────── -->
+    <div class="map-container reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2635.8!2d6.1809!3d48.6895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDjCsDQxJzIyLjIiTiA2wrAxMCc1MS4zIkU!5e0!3m2!1sfr!2sfr!4v1!5m2!1sfr!2sfr"
+        width="100%"
+        height="450"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localisation Au Merle Blanc Nancy">
+      </iframe>
+    </div>
+
+  </main>
+
+  <!-- ─────────────────────────────────────────────
+       FOOTER — Mounted by JS
+       ───────────────────────────────────────────── -->
+  <div id="footer-mount"></div>
+  <div id="back-to-top-mount"></div>
+
+  <!-- ─────────────────────────────────────────────
+       SCRIPTS — Loaded in dependency order
+       ───────────────────────────────────────────── -->
+  <script src="../js/config.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

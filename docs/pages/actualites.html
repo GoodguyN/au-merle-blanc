@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Les actualités du restaurant Au Merle Blanc à Nancy. Événements, nouvelle carte, prestations et informations.">
+  <meta name="keywords" content="actualités restaurant Nancy, Au Merle Blanc, événements, prestations, nouveautés">
+  <meta name="author" content="Au Merle Blanc">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="canonical" href="https://www.aumerleblanc.fr/pages/actualites.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Actualités — Au Merle Blanc | Restaurant Nancy">
+  <meta property="og:description" content="Restez informé des dernières nouveautés du Merle Blanc : événements, carte du moment, prestations.">
+  <meta property="og:url" content="https://www.aumerleblanc.fr/pages/actualites.html">
+  <meta property="og:image" content="https://www.aumerleblanc.fr/assets/images/hero/AUMERLE11.jpg">
+  <meta property="og:image:alt" content="Actualités du restaurant Au Merle Blanc">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Au Merle Blanc">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Actualités — Au Merle Blanc">
+  <meta name="twitter:description" content="Restez informé des dernières nouveautés du Merle Blanc : événements, carte du moment, prestations.">
+  <meta name="twitter:image" content="https://www.aumerleblanc.fr/assets/images/hero/AUMERLE11.jpg">
+  <title>Actualités — Au Merle Blanc | Restaurant Nancy</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo/merle-blanc-logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/pages/actualites.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- ─────────────────────────────────────────────
+       LOADING SCREEN — Splash with logo animation
+       ───────────────────────────────────────────── -->
+  <div class="loading-screen" id="loading-screen">
+    <div class="loading-logo text-shimmer" style="font-family:var(--font-heading);font-size:1.5rem;color:var(--color-accent);">AMB</div>
+    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────
+       SHARED COMPONENTS — Header, nav, announcement (mounted by JS)
+       ───────────────────────────────────────────── -->
+  <div id="announcement-mount"></div>
+  <div id="header-mount"></div>
+  <div id="mobile-menu-mount"></div>
+
+  <main>
+
+    <!-- ─────────────────────────────────────────────
+         PAGE HERO — Full-width banner with title
+         ───────────────────────────────────────────── -->
+    <section class="page-hero">
+      <div class="page-hero-bg">
+        <img src="../assets/images/hero/AUMERLE16.jpg" alt="Actualités du restaurant" loading="eager">
+      </div>
+      <div class="page-hero-content">
+        <span class="page-hero-subtitle reveal">Restez informé</span>
+        <h1 class="page-hero-title reveal">Actualités</h1>
+        <div class="divider-simple reveal"></div>
+        <p class="reveal" style="color:rgba(255,255,255,0.7);font-size:var(--text-lg);max-width:520px;margin:0 auto;">
+          Découvrez nos dernières nouvelles, événements et prestations.
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         ANNOUNCEMENTS SECTION — News grid with filters
+         ───────────────────────────────────────────── -->
+    <section class="section" style="background:var(--color-cream);">
+      <div class="container">
+
+        <!-- Category Filters -->
+        <div class="actu-filters reveal" id="actu-filters"></div>
+
+        <!-- Results Info -->
+        <div class="actu-results-info" id="actu-results-info"></div>
+
+        <!-- Cards Grid -->
+        <div class="actu-grid" id="actu-grid"></div>
+
+        <!-- Empty State -->
+        <div class="actu-empty" id="actu-empty" style="display:none;">
+          <div class="actu-empty-icon">📭</div>
+          <h3>Aucune actualité</h3>
+          <p>Revenez bientôt, de nouvelles annonces seront bientôt disponibles.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         CALENDAR SECTION — Monthly overview with events
+         ───────────────────────────────────────────── -->
+    <section class="section calendar-section" id="calendrier">
+      <div class="container">
+        <div class="calendar-wrap reveal">
+
+          <!-- Calendar header -->
+          <div class="cal-header">
+            <div>
+              <span class="section-subtitle">Planning</span>
+              <h2 class="section-title" id="cal-month-title">Juillet 2026</h2>
+            </div>
+            <div class="cal-nav">
+              <button class="cal-nav-btn" id="cal-prev" aria-label="Mois précédent">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button class="cal-today-btn" id="cal-today">Aujourd'hui</button>
+              <button class="cal-nav-btn" id="cal-next" aria-label="Mois suivant">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Weekday headers -->
+          <div class="cal-weekdays" id="cal-weekdays"></div>
+
+          <!-- Calendar grid -->
+          <div class="cal-grid" id="cal-grid"></div>
+
+          <!-- Legend -->
+          <div class="cal-legend" id="cal-legend"></div>
+
+          <!-- Upcoming events sidebar -->
+          <div class="cal-upcoming" id="cal-upcoming">
+            <h3 class="cal-upcoming-title">Événements à venir</h3>
+            <div class="cal-upcoming-list" id="cal-upcoming-list"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         CTA — Reservation call to action
+         ───────────────────────────────────────────── -->
+    <section class="section dark-section text-center grain-overlay" style="padding:var(--space-3xl) 0;">
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="reveal">
+          <h2 style="color:var(--color-white);margin-bottom:var(--space-md);">Envie de goûter ?</h2>
+          <p style="color:rgba(255,255,255,0.6);margin-bottom:var(--space-xl);font-size:var(--text-lg);">Réservez votre table et laissez-vous surprendre par notre chef.</p>
+          <a href="reserve.html" class="btn btn-gold btn-lg btn-shine">Réserver une Table</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─────────────────────────────────────────────
+       ANNOUNCEMENT MODAL — Full detail overlay
+       ───────────────────────────────────────────── -->
+  <div class="actu-modal-overlay" id="actu-modal">
+    <div class="actu-modal" role="dialog" aria-modal="true">
+      <button class="actu-modal-close" id="actu-modal-close" aria-label="Fermer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="actu-modal-image" id="actu-modal-image"></div>
+      <div class="actu-modal-body">
+        <div class="actu-modal-meta" id="actu-modal-meta"></div>
+        <h2 class="actu-modal-title" id="actu-modal-title"></h2>
+        <p class="actu-modal-desc" id="actu-modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────
+       FOOTER — Mounted by JS
+       ───────────────────────────────────────────── -->
+  <div id="footer-mount"></div>
+  <div id="back-to-top-mount"></div>
+
+  <!-- ─────────────────────────────────────────────
+       SCRIPTS — Loaded in dependency order
+       ───────────────────────────────────────────── -->
+  <script src="../js/config.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/announcements.js"></script>
+  <script src="../js/calendar-widget.js"></script>
+</body>
+</html>
